@@ -240,6 +240,16 @@ evals/
 tests/                           # pytest unit tests
 scripts/create_readonly_role.sql # read-only PostgreSQL role
 ```
+### Hybrid RAG (Toggle ON)
+Demonstrates schema filtering and foreign-key expansion retrieving only the most relevant tables before SQL generation.
+
+![Hybrid RAG Toggle ON](docs/hybrid-rag-Toggle-on.png)
+
+### Safety Guardrail Refusal
+Demonstrates the pre-LLM guardrail blocking write/destructive intent before any SQL reaches the database.
+
+![Safety Refusal](docs/safety-refusal.png)
+
 
 ## Roadmap
 
