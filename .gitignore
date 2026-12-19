@@ -1,0 +1,20 @@
+.env
+__pycache__
+text_to_sql_agent.egg-info
+*token*
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Next.js frontend
+frontend/node_modules/
+frontend/.next/
+
+# Eval output
+evals/results/
+
+seed_data.sql
