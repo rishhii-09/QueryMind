@@ -1,0 +1,38 @@
+# Package build configuration.
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
+# Runtime package metadata and dependencies.
+[project]
+name = "text-to-sql-agent"
+version = "0.1.0"
+description = "Text-to-SQL agent using LangGraph + MCP"
+requires-python = ">=3.10"
+dependencies = [
+    "sqlglot>=27.29.0",
+    "rank-bm25>=0.2.2",
+    "fastembed>=0.4.0",
+    "PyYAML>=6.0",
+    "python-dotenv>=1.2.1",
+    "psycopg2-binary>=2.9.9",
+    "langgraph>=0.2.0",
+    "langchain-core>=0.2.0",
+    "langchain-groq>=0.1.0",
+    "langfuse>=4.0.0",
+    "langchain-openai>=0.2.0",
+    "mcp>=1.0.0",
+    "langchain-mcp-adapters>=0.1.0",
+    "plotly>=5.18.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+]
+
+# Find the package under src/.
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Test discovery and async test settings.
+[tool.pytest.ini_options]
+pythonpath = "src"
+asyncio_mode = "auto"

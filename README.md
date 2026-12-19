@@ -42,7 +42,7 @@ execution evidence instead of relying on generated SQL text alone.
 - FastMCP server exposing `load_schema`, `validate_sql`, and `execute_sql`.
 ### Hybrid Retrieval
 
-![Hybrid Retrieval](docs/diagrams/hybrid-retrieval.png)
+![Hybrid Retrieval](docx/diagrams/hybrid-retrieval.png)
 
 ## Results
 
@@ -77,8 +77,8 @@ flowchart LR
     LLM[Groq / OpenAI / Gemini] --> LF[Langfuse tracing]
     LG -->|structured request log| LOG[JSON logs]
 ```
-![System Architecture](docs/diagrams/system-architecture.png)
-![LangGraph Workflow](docs/diagrams/langgraph-workflow.png)
+![System Architecture](docx/diagrams/system-architecture.png)
+![LangGraph Workflow](docx/diagrams/langgraph-workflow.png)
 1. The dashboard sends a question and the Hybrid RAG toggle to FastAPI.
 2. `run_pipeline()` initializes the LangGraph state.
 3. `extract_schema` calls the MCP `load_schema` tool and keeps the full
@@ -94,7 +94,7 @@ flowchart LR
 
 ## Safety Model
 
-![Safety Layers](docs/diagrams/safety-layers.png)
+![Safety Layers](docx/diagrams/safety-layers.png)
 | Layer | Protects against |
 |---|---|
 | AST SELECT-only, single statement, table allow-list, blocked columns | DDL/DML, stacked statements, unapproved tables, sensitive columns |
@@ -156,7 +156,7 @@ column checks before opening a database connection.
    psql "<DB_URI>" -f seed_data.sql
    ```
 
-![MCP Architecture](docs/diagrams/mcp-architecture.png)
+![MCP Architecture](docx/diagrams/mcp-architecture.png)
 5. Start the MCP server:
 
    ```bash
@@ -247,12 +247,6 @@ scripts/create_readonly_role.sql # read-only PostgreSQL role
 - CI for tests, frontend build, and evaluation smoke checks.
 - MCP authentication and authorization.
 
-## Acknowledgements
-
-- Original concept:
-  [kweinmeister/text-to-sql-agent](https://github.com/kweinmeister/text-to-sql-agent).
-- MCP CLI integration:
-  [mcp2cli](https://github.com/knowsuchagency/mcp2cli).
 
 ### What I added
 
