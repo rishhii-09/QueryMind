@@ -1,3 +1,5 @@
+
+
 # QueryMind: Hybrid Text-to-SQL with Evals
 
 QueryMind turns plain-English questions into safe, measurable PostgreSQL
