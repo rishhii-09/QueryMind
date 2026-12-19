@@ -12,11 +12,9 @@ FastAPI/Next.js dashboard.
 
 ## Demo
 
-<!-- Add a demo GIF at docs/images/demo.gif. -->
-![QueryMind demo](docx/images/demo.gif)
+<video src="docs/text2sql.mp4" controls></video>
 
-<!-- Add a dashboard screenshot at docs/images/chat-demo.png. -->
-![QueryMind dashboard](docx/images/chat-demo.png)
+![QueryMind dashboard](docs/hybrid-rag-Toggle-on.png)
 
 ## Problem & Solution
 
@@ -42,7 +40,7 @@ execution evidence instead of relying on generated SQL text alone.
 - FastMCP server exposing `load_schema`, `validate_sql`, and `execute_sql`.
 ### Hybrid Retrieval
 
-![Hybrid Retrieval](docx/diagrams/hybrid-retrieval.png)
+![Hybrid Retrieval](docs/hybrid-retrieval.png)
 
 ## Results
 
@@ -77,8 +75,8 @@ flowchart LR
     LLM[Groq / OpenAI / Gemini] --> LF[Langfuse tracing]
     LG -->|structured request log| LOG[JSON logs]
 ```
-![System Architecture](docx/diagrams/system-architecture.png)
-![LangGraph Workflow](docx/diagrams/langgraph-workflow.png)
+![System Architecture](docs/system-architecture.png)
+![LangGraph Workflow](docs/langgraph-workflow.png)
 1. The dashboard sends a question and the Hybrid RAG toggle to FastAPI.
 2. `run_pipeline()` initializes the LangGraph state.
 3. `extract_schema` calls the MCP `load_schema` tool and keeps the full
@@ -94,7 +92,7 @@ flowchart LR
 
 ## Safety Model
 
-![Safety Layers](docx/diagrams/safety-layers.png)
+![Safety Layers](docs/safety-layers.png)
 | Layer | Protects against |
 |---|---|
 | AST SELECT-only, single statement, table allow-list, blocked columns | DDL/DML, stacked statements, unapproved tables, sensitive columns |
@@ -156,7 +154,7 @@ column checks before opening a database connection.
    psql "<DB_URI>" -f seed_data.sql
    ```
 
-![MCP Architecture](docx/diagrams/mcp-architecture.png)
+![MCP Architecture](docs/mcp-architecture.png)
 5. Start the MCP server:
 
    ```bash
