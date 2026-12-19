@@ -12,11 +12,12 @@ FastAPI/Next.js dashboard.
 [![PostgreSQL](https://img.shields.io/badge/Neon-PostgreSQL-336791.svg)](https://neon.tech/)
 [![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-1C3C3C.svg)]()
 
+
+
 ## Demo
 
-[Watch the QueryMind demo](https://github.com/user-attachments/assets/5ff587b9-967d-4caa-99ab-2c24b6e397d0))
+https://github.com/user-attachments/assets/5ff587b9-967d-4caa-99ab-2c24b6e397d0
 
-![QueryMind dashboard](docs/hybrid-rag-Toggle-on.png)
 
 ## Problem & Solution
 
