@@ -45,7 +45,7 @@ execution evidence instead of relying on generated SQL text alone.
 
 ![Hybrid Retrieval](docs/hybrid-retrieval.png)
 
-## Results
+## Results working on 
 
 | Metric | Retrieval OFF | Retrieval ON |
 |---|---:|---:|
