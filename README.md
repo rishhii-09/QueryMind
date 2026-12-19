@@ -14,7 +14,7 @@ FastAPI/Next.js dashboard.
 
 ## Demo
 
-[Watch the QueryMind demo](docs/text2sql.mp4)
+[Watch the QueryMind demo](https://github.com/user-attachments/assets/5ff587b9-967d-4caa-99ab-2c24b6e397d0))
 
 ![QueryMind dashboard](docs/hybrid-rag-Toggle-on.png)
 
