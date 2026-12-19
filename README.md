@@ -13,10 +13,10 @@ FastAPI/Next.js dashboard.
 ## Demo
 
 <!-- Add a demo GIF at docs/images/demo.gif. -->
-![QueryMind demo](docs/images/demo.gif)
+![QueryMind demo](docx/images/demo.gif)
 
 <!-- Add a dashboard screenshot at docs/images/chat-demo.png. -->
-![QueryMind dashboard](docs/images/chat-demo.png)
+![QueryMind dashboard](docx/images/chat-demo.png)
 
 ## Problem & Solution
 
