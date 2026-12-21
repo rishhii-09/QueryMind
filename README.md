@@ -237,10 +237,10 @@ Run the paired benchmark from the project root.
 
 ```powershell
 $env:USE_RETRIEVAL="false"
-python evals/run_eval.py --limit 4
+python evals/run_eval.py --limit X
 
 $env:USE_RETRIEVAL="true"
-python evals/run_eval.py --limit 4
+python evals/run_eval.py --limit X
 ```
 
 Run the full 50-question set by omitting `--limit`. Results are written to
