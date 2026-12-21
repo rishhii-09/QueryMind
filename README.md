@@ -1,6 +1,6 @@
 
 
-# QueryMind: Hybrid Text-to-SQL with Evals
+# QueryMind: Hybrid Text-to-SQL with Evals Harness
 
 QueryMind turns plain-English questions into safe, measurable PostgreSQL
 queries through a deterministic LangGraph workflow, Hybrid RAG, and a
