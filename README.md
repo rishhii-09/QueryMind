@@ -49,14 +49,14 @@ execution evidence instead of relying on generated SQL text alone.
 
 | Metric | Retrieval OFF | Retrieval ON |
 |---|---:|---:|
-| Execution accuracy (overall) | TBD | TBD |
-| Execution accuracy (easy) | TBD | TBD |
-| Execution accuracy (medium) | TBD | TBD |
-| Execution accuracy (hard) | TBD | TBD |
-| Valid-SQL rate | TBD | TBD |
-| Average attempts | TBD | TBD |
+| Execution accuracy (overall) | 73.3% (11/15) | TBD |
+| Execution accuracy (easy) | 80.0% (4/5) | TBD |
+| Execution accuracy (medium) | 80.0% (4/5 | TBD |
+| Execution accuracy (hard) |  60.0% (3/5)| TBD |
+| Valid-SQL rate | 100% | TBD |
+| Average attempts | 1.00 | TBD |
 | Average prompt tokens | TBD | TBD |
-| Average latency | TBD | TBD |
+| Average latency | 7.63s | TBD |
 
 N-question benchmark, results averaged over R runs; see `evals/results/`.
 
