@@ -2,9 +2,8 @@
 
 # QueryMind: Hybrid Text-to-SQL with Evals Harness
 
-QueryMind turns plain-English questions into safe, measurable PostgreSQL
-queries through a deterministic LangGraph workflow, Hybrid RAG, and a
-FastAPI/Next.js dashboard.
+
+QueryMind is an AI-powered Text-to-SQL system that allows users to query PostgreSQL databases using natural language instead of writing SQL manually. It uses a LangGraph-based workflow and Hybrid RAG (BM25 + Vector Search + RRF) to retrieve relevant database schema and relationships, generate SQL queries, and validate them before execution. Built with FastAPI and Next.js, QueryMind focuses on safe SQL execution, query accuracy, and measurable evaluation.
 
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-15+-black.svg)](https://nextjs.org/)
