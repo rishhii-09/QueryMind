@@ -44,18 +44,26 @@ execution evidence instead of relying on generated SQL text alone.
 
 ![Hybrid Retrieval](docs/hybrid-retrieval.png)
 
-## Results working on 
+## Evaluation Results
 
-| Metric | Retrieval OFF | Retrieval ON |
-|---|---:|---:|
-| Execution accuracy (overall) | 73.3% (11/15) | TBD |
-| Execution accuracy (easy) | 80.0% (4/5) | TBD |
-| Execution accuracy (medium) | 80.0% (4/5 | TBD |
-| Execution accuracy (hard) |  60.0% (3/5)| TBD |
-| Valid-SQL rate | 100% | TBD |
-| Average attempts | 1.00 | TBD |
-| Average prompt tokens | TBD | TBD |
-| Average latency | 7.63s | TBD |
+Stratified 15-question gold-SQL benchmark (5 Easy, 5 Medium, 5 Hard) comparing **Retrieval OFF** vs. **Retrieval ON** (Hybrid RAG + schema-aware hard-tier prompting in `nodes.py`):
+
+| Metric | Retrieval OFF | Retrieval ON | Delta |
+|---|---:|---:|---:|
+| Execution accuracy (overall) | 11/15 (73.3%) | **13/15 (86.7%)** | **+13.4 pp** |
+| Execution accuracy (easy) | 4/5 (80.0%) | **5/5 (100.0%)** | **+20.0 pp** |
+| Execution accuracy (medium) | 4/5 (80.0%) | **5/5 (100.0%)** | **+20.0 pp** |
+| Execution accuracy (hard) | 3/5 (60.0%) | 3/5 (60.0%) | 0.0 pp |
+| Valid-SQL rate | 15/15 (100.0%) | **15/15 (100.0%)** | 0.0 pp |
+| Average attempts | 1.00 | 1.00 | 0.00 |
+| Average prompt tokens | — | 600.67 | — |
+| Average completion tokens | — | 31.53 | — |
+| Latency (p50 / p95) | 7.63s avg | 26.07s / 34.30s | — |
+
+### Key Takeaways & Iteration (`v1` → `v2`)
+- **Hybrid RAG + targeted prompting reached 86.7% overall accuracy** with **100% on Easy and Medium** and **100% valid SQL** across all 15 queries.
+- **Iterative improvement on Hard queries:** On the initial `Retrieval ON` run (`on_15q.json`), accuracy was **11/15 (73.3%)** because 4 Hard queries failed with `result_mismatch` despite valid SQL. Adding hard-tier output-shape checks and 3 schema-aware few-shot examples (grouped joins, CTE/window ranking, and NULL-safe ratios) in `nodes.py` lifted Hard accuracy from **1/5 (20%) → 3/5 (60%)** and cut **p95 latency from 44.41s → 34.30s** at a cost of only **+87 avg prompt tokens** (`513.53` → `600.67`).
+- **Latency trade-off:** `Retrieval ON` adds latency due to the FastMCP HTTP round-trip, Hybrid RAG retrieval, and remote DB execution, while keeping prompt context lean at ~600 tokens.
 
 N-question benchmark, results averaged over R runs; see `evals/results/`.
 
