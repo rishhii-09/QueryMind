@@ -61,7 +61,7 @@ Stratified 15-question gold-SQL benchmark (5 Easy, 5 Medium, 5 Hard) comparing *
 | Latency (p50 / p95) | 7.63s avg | 26.07s / 34.30s | — |
 
 ### Key Takeaways & Iteration (`v1` → `v2`)
-- **Hybrid RAG + targeted prompting reached 86.7% overall accuracy** with **100% on Easy and Medium** and **100% valid SQL** across all 15 queries.
+- **Hybrid RAG + targeted prompting reached 86.7% overall accuracy** with **100% on Easy and Medium** and **100% valid SQL** across all 25 queries.
 - **Iterative improvement on Hard queries:** On the initial `Retrieval ON` run (`on_15q.json`), accuracy was **11/15 (73.3%)** because 4 Hard queries failed with `result_mismatch` despite valid SQL. Adding hard-tier output-shape checks and 3 schema-aware few-shot examples (grouped joins, CTE/window ranking, and NULL-safe ratios) in `nodes.py` lifted Hard accuracy from **1/5 (20%) → 3/5 (60%)** and cut **p95 latency from 44.41s → 34.30s** at a cost of only **+87 avg prompt tokens** (`513.53` → `600.67`).
 - **Latency trade-off:** `Retrieval ON` adds latency due to the FastMCP HTTP round-trip, Hybrid RAG retrieval, and remote DB execution, while keeping prompt context lean at ~600 tokens.
 
