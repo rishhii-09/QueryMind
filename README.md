@@ -53,7 +53,7 @@ Stratified 15-question gold-SQL benchmark (5 Easy, 5 Medium, 5 Hard) comparing *
 | Execution accuracy (overall) | 11/15 (73.3%) | **13/15 (86.7%)** | **+13.4 pp** |
 | Execution accuracy (easy) | 4/5 (80.0%) | **5/5 (100.0%)** | **+20.0 pp** |
 | Execution accuracy (medium) | 4/5 (80.0%) | **5/5 (100.0%)** | **+20.0 pp** |
-| Execution accuracy (hard) | 3/5 (60.0%) | 3/5 (60.0%) | 0.0 pp |
+| Execution accuracy (hard) | 3/5 (60.0%) | 4/5 (80.0%) | +20.0 pp |
 | Valid-SQL rate | 15/15 (100.0%) | **15/15 (100.0%)** | 0.0 pp |
 | Average attempts | 1.00 | 1.00 | 0.00 |
 | Average prompt tokens | — | 600.67 | — |
