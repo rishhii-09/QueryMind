@@ -48,17 +48,19 @@ execution evidence instead of relying on generated SQL text alone.
 
 Stratified 15-question gold-SQL benchmark (5 Easy, 5 Medium, 5 Hard) comparing **Retrieval OFF** vs. **Retrieval ON** (Hybrid RAG + schema-aware hard-tier prompting in `nodes.py`):
 
-| Metric | Retrieval OFF | Retrieval ON | Delta |
+| Metric | Retrieval OFF | Retrieval ON | Delta (ON − OFF) |
 |---|---:|---:|---:|
-| Execution accuracy (overall) | 11/15 (73.3%) | **14/15 (93.3%)** |**+20.0 pp** |
+| Execution accuracy (overall) | 11/15 (73.3%) | **14/15 (93.3%)** | **+20.0 pp** |
 | Execution accuracy (easy) | 4/5 (80.0%) | **5/5 (100.0%)** | **+20.0 pp** |
 | Execution accuracy (medium) | 4/5 (80.0%) | **5/5 (100.0%)** | **+20.0 pp** |
-| Execution accuracy (hard) | 3/5 (60.0%) | 4/5 (80.0%) | +20.0 pp |
+| Execution accuracy (hard) | 3/5 (60.0%) | **4/5 (80.0%)** | **+20.0 pp** |
 | Valid-SQL rate | 15/15 (100.0%) | **15/15 (100.0%)** | 0.0 pp |
-| Average attempts | 1.00 | 1.00 | 0.00 |
-| Average prompt tokens | — | 600.67 | — |
-| Average completion tokens | — | 31.53 | — |
-| Latency (p50 / p95) | 7.63s avg | 26.07s / 34.30s | — |
+| Average attempts | 1.00 | 1.00 | +0.00 |
+| Average latency | 14.09s | 23.69s | +9.60s |
+| Latency p50 (median) | 12.66s | 26.07s | +13.42s |
+| Latency p95 | 21.43s | 30.86s | +9.43s |
+| Avg prompt tokens | 2,653.4 | **600.7** | **-2,052.7 (-77.4%)** |
+| Avg completion tokens | 95.3 | **31.5** | **-63.7 (-66.8%)** |
 
 ### Key Takeaways & Iteration (`v1` → `v2`)
 - **Hybrid RAG + targeted prompting reached 86.7% overall accuracy** with **100% on Easy and Medium** and **100% valid SQL** across all 25 queries.
