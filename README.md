@@ -46,25 +46,33 @@ execution evidence instead of relying on generated SQL text alone.
 
 ## Evaluation Results
 
-Stratified 15-question gold-SQL benchmark (5 Easy, 5 Medium, 5 Hard) comparing **Retrieval OFF** vs. **Retrieval ON** (Hybrid RAG + schema-aware hard-tier prompting in `nodes.py`):
+Stratified **30-question gold-SQL benchmark** (`evals/questions_30.json` — 10 Easy, 10 Medium, 10 Hard) evaluated with `openai/gpt-oss-120b`, comparing **Retrieval OFF** (full schema) vs. **Retrieval ON** (Hybrid RAG + schema-aware prompting):
+
+## Evaluation Results
+
+Stratified **30-question gold-SQL benchmark** (`evals/questions_30.json` — 10 Easy, 10 Medium, 10 Hard) evaluated with `openai/gpt-oss-120b`, comparing **Retrieval OFF** (full schema) vs. **Retrieval ON** (Hybrid RAG + schema-aware prompting):
 
 | Metric | Retrieval OFF | Retrieval ON | Delta (ON − OFF) |
 |---|---:|---:|---:|
-| Execution accuracy (overall) | 11/15 (73.3%) | **14/15 (93.3%)** | **+20.0 pp** |
-| Execution accuracy (easy) | 4/5 (80.0%) | **5/5 (100.0%)** | **+20.0 pp** |
-| Execution accuracy (medium) | 4/5 (80.0%) | **5/5 (100.0%)** | **+20.0 pp** |
-| Execution accuracy (hard) | 3/5 (60.0%) | **4/5 (80.0%)** | **+20.0 pp** |
-| Valid-SQL rate | 15/15 (100.0%) | **15/15 (100.0%)** | 0.0 pp |
-| Average attempts | 1.00 | 1.00 | +0.00 |
-| Average latency | 14.09s | 23.69s | +9.60s |
-| Latency p50 (median) | 12.66s | 26.07s | +13.42s |
-| Latency p95 | 21.43s | 30.86s | +9.43s |
-| Avg prompt tokens | 2,653.4 | **600.7** | **-2,052.7 (-77.4%)** |
-| Avg completion tokens | 95.3 | **31.5** | **-63.7 (-66.8%)** |
+| Execution accuracy (overall) | 20/30 (66.7%) | **26/30 (86.7%)** | **+20.0 pp** |
+| Execution accuracy (easy) | 8/10 (80.0%) | **10/10 (100.0%)** | **+20.0 pp** |
+| Execution accuracy (medium) | 8/10 (80.0%) | **9/10 (90.0%)** | **+10.0 pp** |
+| Execution accuracy (hard) | 4/10 (40.0%) | **7/10 (70.0%)** | **+30.0 pp** |
+| Valid-SQL rate | 30/30 (100.0%) | **30/30 (100.0%)** | **0.0 pp** |
+| Average attempts | 1.10 | 1.17 | +0.07 |
+| Average latency | 28.37s | **21.93s** | **-6.44s (-22.7%)** |
+| Latency p50 (median) | 28.60s | **21.67s** | **-6.93s (-24.2%)** |
+| Latency p95 | 40.83s | **39.12s** | **-1.71s (-4.2%)** |
+| Avg prompt tokens | 2,556.50 | **717.43** | **-1,839.07 (-71.9%)** |
+| Avg completion tokens | 200.73 | 219.30 | +18.57 |
 
 ### Key Takeaways & Iteration (`v1` → `v2`)
-- **Hybrid RAG + targeted prompting reached 86.7% overall accuracy** with **100% on Easy and Medium** and **100% valid SQL** across all 25 queries.
-- **Iterative improvement on Hard queries:** On the initial `Retrieval ON` run (`on_15q.json`), accuracy was **11/15 (73.3%)** because 4 Hard queries failed with `result_mismatch` despite valid SQL. Adding hard-tier output-shape checks and 3 schema-aware few-shot examples (grouped joins, CTE/window ranking, and NULL-safe ratios) in `nodes.py` lifted Hard accuracy from **1/5 (20%) → 3/5 (60%)** and cut **p95 latency from 44.41s → 34.30s** at a cost of only **+87 avg prompt tokens** (`513.53` → `600.67`).
+- **Higher accuracy, 100% valid SQL, 71.9% fewer tokens:** On the 30-question benchmark, **Retrieval ON** reached **86.7% overall accuracy** (**100% Easy, 90% Medium, 70% Hard**) with **30/30 (100.0%) valid SQL**, outperforming the full-schema baseline by **+20.0 pp** (**+30.0 pp on Hard queries**) while cutting **average prompt tokens by 71.9%** (`2,556.50` → `717.43`) and **median (p50) latency by 24.2%** (`28.60s` → `21.67s`).
+- **Error-analysis driven fixes (`v1` → `v2`):**
+  - On the initial 30-question run (`v1`), Retrieval ON scored **23/30 (76.7%)** vs. **21/30 (70.0%)** OFF due to dropped foreign-key tables and extra projected columns.
+  - Implementing **relevance-aware 1-hop FK expansion** (`retriever.py`), **tighter column/grouping-grain constraints** (`nodes.py`), and **validation-error logging** (`run_eval.py`) lifted Retrieval ON from **76.7% → 86.7%** with zero gold-SQL edits.
+- **Safety & verification:** All **30/30** generated queries passed SQL validation, and all 20 automated unit tests pass.
+
 - **Latency trade-off:** `Retrieval ON` adds latency due to the FastMCP HTTP round-trip, Hybrid RAG retrieval, and remote DB execution, while keeping prompt context lean at ~600 tokens.
 
 N-question benchmark, results averaged over R runs; see `evals/results/`.
