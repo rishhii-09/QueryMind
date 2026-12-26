@@ -31,6 +31,21 @@ def test_expansion_respects_cap():
     assert len(selected) == 2
 
 
+def test_ranked_fk_neighbor_is_not_dropped_by_cap():
+    """Relevance ranking prioritizes the useful FK neighbor within the cap."""
+    adjacency = {"experiments": {"assays", "scientists"}}
+
+    selected = expand_tables(
+        ["experiments", "users"],
+        adjacency,
+        {},
+        max_tables=3,
+        ranked_tables=["experiments", "users", "scientists", "assays"],
+    )
+
+    assert selected == ["experiments", "users", "scientists"]
+
+
 def test_manual_link_expands_eln_table():
     """Manual links connect eln_writeup_anonymized to experiments."""
     manual_links = _load_manual_links()

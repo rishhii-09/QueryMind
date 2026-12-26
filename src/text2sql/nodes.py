@@ -210,6 +210,50 @@ def _token_counts(response: Any) -> tuple[int, int]:
     return int(prompt), int(completion)
 
 
+_HARD_SQL_EXAMPLES: tuple[tuple[frozenset[str], str], ...] = (
+    (
+        frozenset({"experiments", "assays"}),
+        """Question: Which experiments have at least two assays?
+SQL:
+SELECT e.experiment_id, e.name
+FROM experiments e
+JOIN assays a ON a.experiment_id = e.experiment_id
+GROUP BY e.experiment_id, e.name
+HAVING COUNT(a.assay_id) >= 2""",
+    ),
+    (
+        frozenset({"experiments", "experiment_reagents"}),
+        """Question: Rank experiments by number of distinct reagents.
+SQL:
+WITH reagent_counts AS (
+    SELECT experiment_id, COUNT(DISTINCT reagent_id) AS reagent_count
+    FROM experiment_reagents
+    GROUP BY experiment_id
+)
+SELECT e.experiment_id, e.name, COALESCE(r.reagent_count, 0) AS reagent_count,
+       ROW_NUMBER() OVER (
+           ORDER BY COALESCE(r.reagent_count, 0) DESC, e.experiment_id
+       ) AS rank
+FROM experiments e
+LEFT JOIN reagent_counts r ON r.experiment_id = e.experiment_id""",
+    ),
+    (
+        frozenset({"experiments", "scientists"}),
+        """Question: Show each scientist's share of completed experiments, using zero when they own none.
+SQL:
+SELECT s.scientist_id, s.username,
+       COALESCE(
+           COUNT(e.experiment_id) FILTER (WHERE e.status = 'completed')::numeric
+           / NULLIF(COUNT(e.experiment_id), 0),
+           0
+       ) AS completion_ratio
+FROM scientists s
+LEFT JOIN experiments e ON e.owner_id = s.scientist_id
+GROUP BY s.scientist_id, s.username""",
+    ),
+)
+
+
 # ---------------------------------------------------------------------------
 # Node: extract_schema
 # ---------------------------------------------------------------------------
@@ -286,13 +330,32 @@ async def generate_sql(state: GraphState) -> dict[str, Any]:
     )
     llm = get_llm(max_tokens=settings.max_tokens)
 
+    hard_guidance = ""
+    if settings.tier == "hard":
+        available_tables = set(tables)
+        hard_examples = [
+            example
+            for required_tables, example in _HARD_SQL_EXAMPLES
+            if required_tables.issubset(available_tables)
+        ]
+        hard_guidance = f"""## Hard-query guidance
+Return only the requested columns and preserve the requested grouping grain.
+Do not add helper IDs, dates, dimensions, or aggregates unless asked.
+
+## Hard-query examples
+{chr(10).join(hard_examples)}
+
+"""
+
     system = SystemMessage(content=f"""Write one read-only PostgreSQL SELECT.
 Return only SQL—no markdown or explanation.
 Use only listed tables and columns. Never DDL/DML.
+    Select only columns requested by the question; do not add helper IDs or dates.
+    For aggregates, group only at the requested entity grain.
 Use clear aliases. Use DISTINCT only when the question asks for unique values.
 For JSON/TEXT use col::jsonb->>'KEY'.
 
-## Schema
+{hard_guidance}## Schema
 {schema_ddl}
 {json_hints}{glossary}{examples}""")
     _log_prompt("generate_sql", tables, system.content)
@@ -402,6 +465,6 @@ For JSON/TEXT use col::jsonb->>'KEY'.
         "execution_result": None,
         "retrieved_tables": tables,
         "complexity": settings.tier,
-        "prompt_tokens": prompt_tokens,
-        "completion_tokens": completion_tokens,
+        "prompt_tokens": state.get("prompt_tokens", 0) + prompt_tokens,
+        "completion_tokens": state.get("completion_tokens", 0) + completion_tokens,
     }

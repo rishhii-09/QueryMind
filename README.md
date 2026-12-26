@@ -36,7 +36,8 @@ execution evidence instead of relying on generated SQL text alone.
   fusion (`k=60`), direct FK expansion, glossary hints, and few-shot examples.
 - Defense-in-depth read-only safety: AST checks, blocked columns, a read-only
   transaction, statement timeout, row limit, and a read-only PostgreSQL role.
-- 50-question evaluation harness that compares result sets, not SQL text.
+- 30-question evaluation harness (10 per difficulty) that compares result sets,
+  not SQL text.
 - Langfuse callback tracing when both keys exist, plus sanitized JSON logs.
 - Write-intent refusal and sensitive-column guardrails before or during
   execution.
@@ -192,18 +193,17 @@ Open `http://localhost:3000`. The MCP endpoint is
 
 ## Evaluation & Testing
 
-Run the paired benchmark from the project root.
+Run the balanced 30-question benchmark (10 per difficulty) from the project root.
 
 ```powershell
 $env:USE_RETRIEVAL="false"
-python evals/run_eval.py --limit 4
+python evals/run_eval.py --per-difficulty 10 --out evals/results/off_30q.json
 
 $env:USE_RETRIEVAL="true"
-python evals/run_eval.py --limit 4
+python evals/run_eval.py --per-difficulty 10 --out evals/results/on_30q.json
 ```
 
-Run the full 50-question set by omitting `--limit`. Results are written to
-`evals/results/<timestamp>.json`.
+Results are written to the specified files in `evals/results/`.
 
 Run unit tests:
 
@@ -235,7 +235,7 @@ src/text2sql/
 src/api.py                       # FastAPI health/query endpoints
 frontend/                        # Next.js dashboard
 evals/
-├── questions.json               # 50 evaluation questions
+├── questions.json               # 30 questions: 10 per difficulty
 └── run_eval.py                  # result-set benchmark runner
 tests/                           # pytest unit tests
 scripts/create_readonly_role.sql # read-only PostgreSQL role
@@ -263,7 +263,7 @@ Demonstrates the pre-LLM guardrail blocking write/destructive intent before any 
 
 - AST, blocked-column, read-only transaction, timeout, and row-limit safety.
 - Hybrid BM25/vector retrieval with RRF, FK expansion, glossary, and examples.
-- A 50-question result-set evaluation harness.
+- A 30-question result-set evaluation harness with 10 questions per difficulty.
 - Langfuse tracing and sanitized structured logs.
 - Write-intent and sensitive-column guardrails.
 - A Next.js QueryMind dashboard with history and observability panels.

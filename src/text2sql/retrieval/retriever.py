@@ -58,14 +58,22 @@ def expand_tables(
     manual_links: dict[str, set[str]],
     max_tables: int,
     expand_fk: bool = True,
+    ranked_tables: list[str] | None = None,
 ) -> list[str]:
     """Expand selected tables with FK/manual links and enforce a cap."""
-    # Only direct links are added; this keeps joins useful without two-hop noise.
     selected = list(top_tables)
     if expand_fk:
+        neighbors: set[str] = set()
         for table in top_tables:
-            selected.extend(sorted(adjacency.get(table, set())))
-            selected.extend(sorted(manual_links.get(table, set())))
+            neighbors.update(adjacency.get(table, set()))
+            neighbors.update(manual_links.get(table, set()))
+
+        neighbors.difference_update(selected)
+        ranked_neighbors = [
+            table for table in ranked_tables or [] if table in neighbors
+        ]
+        selected.extend(ranked_neighbors)
+        selected.extend(sorted(neighbors.difference(ranked_neighbors)))
 
     unique: list[str] = []
     for table in selected:
@@ -222,13 +230,15 @@ def retrieve(
     indexed = _by_id(documents)
 
     table_ids = [item for item in merged if indexed[item].kind == "table"]
-    top_tables = [indexed[item].name for item in table_ids[:top_k_tables]]
+    ranked_tables = [indexed[item].name for item in table_ids]
+    top_tables = ranked_tables[:top_k_tables]
     selected = expand_tables(
         top_tables,
         adjacency,
         _load_manual_links(),
         max_tables,
         expand_fk,
+        ranked_tables,
     )
 
     glossary_ids = [item for item in merged if indexed[item].kind == "glossary"][:5]
